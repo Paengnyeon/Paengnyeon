@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>박진원 Portfolio</title>
+  <title>박진원 | 공공 SI 웹 개발자</title>
+  <meta name="description" content="공공 SI 유통 파트의 화면 설계·웹 개발과 React 팀 프로젝트를 경험한 박진원의 포트폴리오입니다.">
   <style>
     :root {
       --blue: #74c7ec;
@@ -192,6 +193,21 @@
       display: grid;
       gap: 17px;
     }
+
+    .detail-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: #51656f;
+      font-size: 14px;
+    }
+    .detail-list li + li { margin-top: 7px; }
+    .entry-summary { margin-top: 9px; font-weight: 700; }
+    .stack-note { margin-top: 14px; }
+    .status-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .status-label { padding: 5px 10px; border-radius: 4px; background: #d6eef8; color: #215e79; font-size: 13px; font-weight: 700; }
+    .status-ongoing { background: #edf3f6; color: #526a76; }
+    .skills p + p { margin-top: 5px; }
+    a:focus-visible { outline: 3px solid #215e79; outline-offset: 4px; }
 
     .skill-top {
       display: flex;
@@ -394,7 +410,7 @@
           <img class="avatar" src="assets/logo.png" alt="Paengnyeon 로고">
           <div>
             <h1>박진원</h1>
-            <p class="role">Web Publisher & Java Backend Learner</p>
+            <p class="role">공공 SI 웹 개발자 · Java / JavaScript</p>
           </div>
         </div>
         <a class="blog-button" href="https://github.com/Paengnyeon" aria-label="GitHub 방문">↗ GitHub 방문</a>
@@ -407,9 +423,9 @@
           <div class="section-inner">
             <h2>About Me</h2>
             <p>
-              사용자에게 보기 좋은 화면과 자연스러운 사용 흐름을 만드는 데 관심이 있습니다.
-              웹 퍼블리싱 감각을 바탕으로 Java / Spring 기반 웹 개발도 함께 학습하며,
-              UI와 기능 흐름을 함께 이해하는 웹 개발자로 성장하고 있습니다.
+              티티엠소프트에서 공공 SI 석유통합관제시스템의 유통 파트 화면 정의와 웹 개발을 담당하고 있습니다.
+              고객 요구사항을 조회 조건과 화면 구성으로 구체화하고, 설계 산출물 작성과 수정 요청에 대응합니다.
+              시스템 운영·기술지원 경험과 Java / Spring, React 팀 프로젝트 경험을 바탕으로 사용자 업무 흐름을 이해하며 개발합니다.
             </p>
           </div>
         </section>
@@ -418,12 +434,30 @@
           <div class="section-inner">
             <h2>Experience</h2>
             <div class="entry">
-              <p class="entry-title">JSP/Servlet 웹 프로젝트 <span class="period">Team Project</span></p>
-              <p>메인 페이지 레이아웃, 공통 UI, banner/menu/navigation bar 구성과 게시판 데이터 출력 화면을 담당했습니다.</p>
+              <p class="entry-title">㈜티티엠소프트 · 사원</p>
+              <p class="period">2026.08.01 ~ 현재</p>
+              <p class="entry-summary">공공기관 석유통합관제시스템 구축 · 유통 파트</p>
+              <ul class="detail-list">
+                <li>상황판·내부포털·대국민포털의 담당 화면 및 기능 개발</li>
+                <li>유통종합현황의 통계·상세 목록, 공급·판매 검색 조건 검토</li>
+                <li>유가보조금 비교·월별 통계, 탱크로리 차량 조회 요구사항 정리</li>
+                <li>화면설계서(PPT·HTML), 기능목록, 인터페이스설계서, 프로그램명세서 작성·수정</li>
+                <li>고객 요구사항 변경 및 QA·감리 관련 수정 요청 대응</li>
+              </ul>
+              <div class="status-list" aria-label="담당 영역 개발 현황">
+                <span class="status-label">상황판 · 담당 개발 완료</span>
+                <span class="status-label status-ongoing">내부포털·대국민포털 · 진행 중</span>
+              </div>
             </div>
             <div class="entry">
-              <p class="entry-title">Spring MVC 쇼핑몰 프로젝트 <span class="period">Team Project</span></p>
-              <p>로그인/회원가입 화면, Ajax 아이디 중복 확인, 세션 기반 로그인 처리와 MyBatis 회원 DB 연동을 경험했습니다.</p>
+              <p class="entry-title">디엔시티㈜ · 기술연구소 연구원</p>
+              <p class="period">2022.11.03 ~ 2023.06.02</p>
+              <ul class="detail-list">
+                <li>제지공장 차량 계근·MW 수분측정 시스템 운영 및 고객사 원격·현장 기술지원</li>
+                <li>측정 데이터 조회, 검수표 출력, 계근 데이터 동기화와 수분율 계산의 데이터 흐름 확인</li>
+                <li>공급망 관리 테이블 작성, ERP 연동 데이터 구조 검토 및 관련 부서 협의 지원</li>
+                <li>깨끗한나라 청주공장 수분측정 시스템 도입 프로젝트 참여</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -434,17 +468,21 @@
             <div class="project-grid">
               <article class="project project-featured">
                 <div class="project-featured-content">
-                  <span class="project-status">최근 작업 · 진행 중</span>
+                  <span class="project-status">교육 팀 프로젝트 · 프론트엔드</span>
                   <h3>모먹지 (Momeogji)</h3>
-                  <p>채팅방에서 모임 조건을 모으고 AI 음식점 추천, 후보 투표, 최종 공지까지 하나의 흐름으로 연결하는 모임 음식점 추천 서비스입니다. React 기반 화면과 REST API CRUD를 담당하고 있습니다.</p>
+                  <p>모임 조건 입력부터 음식점 추천, 후보 투표와 최종 공지까지 이어지는 서비스입니다. 서울시·KORFIN(THEIN) 핀테크 교육 팀 프로젝트에서 React 기반 프론트엔드 화면 구성·구현을 맡았습니다.</p>
+                  <ul class="detail-list">
+                    <li>채팅방 내 기능 제안 및 날짜·시간·장소·인원·목적·음식 선호 입력 화면</li>
+                    <li>단계별 입력값과 진행 상태를 관리하는 화면 흐름</li>
+                    <li>카카오맵 장소 검색·지도 확인, 음식점 후보와 추천 이유 카드 UI</li>
+                    <li>음식점 후보 투표·재추천, 최종 약속 공지 화면과 공통 컴포넌트</li>
+                  </ul>
+                  <p class="stack-note">담당 화면: React, Vite, JavaScript · 프로젝트 구성: Spring Boot, PostgreSQL</p>
                   <div class="tags">
-                    <span class="tag">React 19</span>
-                    <span class="tag">Spring Boot 3</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">REST API</span>
-                    <span class="tag">WebSocket</span>
-                    <span class="tag">OpenAI API</span>
-                    <span class="tag">Kakao Map API</span>
+                    <span class="tag">React</span>
+                    <span class="tag">Vite</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Kakao Map</span>
                   </div>
                   <div class="project-actions">
                     <a class="project-link" href="https://github.com/kanell0304/thein_teamProj">Team Repository 바로가기</a>
@@ -476,7 +514,12 @@
               </article>
               <article class="project">
                 <h3>Share Diary</h3>
-                <p>개인 일기장, 공유 일기장, 교환 일기, 게시판 기능을 중심으로 구성한 JSP/Servlet 팀 프로젝트입니다.</p>
+                <p>개인·공유·교환 일기와 게시판을 갖춘 5인 팀 프로젝트입니다.</p>
+                <ul class="detail-list">
+                  <li>로그인 및 DB·세션 연동 관련 화면·서버 기능 구현</li>
+                  <li>메인 화면·공통 레이아웃과 CSS, JSP 페이지 이동 경로 구성</li>
+                  <li>배너·메뉴·내비게이션 및 Figma 공통 UI 디자인</li>
+                </ul>
                 <div class="tags">
                   <span class="tag">JSP</span>
                   <span class="tag">Servlet</span>
@@ -486,8 +529,13 @@
                 <a class="project-link" href="https://github.com/Paengnyeon/jsp-share-diary-project">Repository 바로가기</a>
               </article>
               <article class="project">
-                <h3>Spring Shopping Mall</h3>
-                <p>회원가입, 로그인, 상품, 주문 흐름을 구현한 Spring MVC 기반 온라인 가구 쇼핑몰 프로젝트입니다.</p>
+                <h3>Spring B · 가구 쇼핑몰</h3>
+                <p>Spring MVC 기반 온라인 가구 쇼핑몰을 구현한 5인 팀 프로젝트입니다.</p>
+                <ul class="detail-list">
+                  <li>로그인·회원가입 화면 및 Ajax 아이디 중복 확인 구현</li>
+                  <li>로그인 처리와 세션 기반 상태 유지 기능 구현 참여</li>
+                  <li>회원 DB 연동, Controller·Service·DAO·Mapper 흐름 확인</li>
+                </ul>
                 <div class="tags">
                   <span class="tag">Spring MVC</span>
                   <span class="tag">MyBatis</span>
@@ -505,42 +553,58 @@
           <div class="section-inner">
             <h2>Information</h2>
             <ul class="info-list">
-              <li><span class="dot"></span><span>대한민국</span></li>
-              <li><span class="dot"></span><span>github.com/Paengnyeon</span></li>
-              <li><span class="dot"></span><span>Web Publishing</span></li>
-              <li><span class="dot"></span><span>Java / Spring 학습 중</span></li>
+              <li><span class="dot"></span><span>㈜티티엠소프트 재직 중</span></li>
+              <li><span class="dot"></span><span>공공 SI · 화면 정의 및 웹 개발</span></li>
+              <li><span class="dot"></span><a href="https://github.com/Paengnyeon">github.com/Paengnyeon</a></li>
             </ul>
           </div>
         </section>
-
         <section>
           <div class="section-inner">
-            <h2>Languages</h2>
+            <h2>Skills in Practice</h2>
             <div class="skills">
               <div>
-                <div class="skill-top"><span>HTML / CSS</span><span class="level">상</span></div>
-                <div class="bar"><span style="width: 84%"></span></div>
+                <p class="entry-title">React · JavaScript · Vite</p>
+                <p>모먹지의 단계별 입력, 지도 확인, 추천 결과·투표 UI와 화면 상태 관리</p>
               </div>
               <div>
-                <div class="skill-top"><span>JavaScript</span><span class="level">중</span></div>
-                <div class="bar"><span style="width: 64%"></span></div>
+                <p class="entry-title">Java · JSP · Spring MVC</p>
+                <p>교육 프로젝트의 로그인·회원가입, Ajax 중복 확인 및 세션 흐름</p>
               </div>
               <div>
-                <div class="skill-top"><span>JAVA</span><span class="level">중</span></div>
-                <div class="bar"><span style="width: 68%"></span></div>
+                <p class="entry-title">HTML · CSS · Figma</p>
+                <p>프로젝트 화면 구성, 공통 레이아웃과 UI 스타일 작업</p>
               </div>
               <div>
-                <div class="skill-top"><span>JSP / Servlet</span><span class="level">중</span></div>
-                <div class="bar"><span style="width: 62%"></span></div>
+                <p class="entry-title">MariaDB · Git / GitHub</p>
+                <p>교육 프로젝트의 회원 데이터 연동과 팀 소스 관리</p>
               </div>
-              <div>
-                <div class="skill-top"><span>Spring MVC</span><span class="level">학습</span></div>
-                <div class="bar"><span style="width: 54%"></span></div>
-              </div>
-              <div>
-                <div class="skill-top"><span>GitHub</span><span class="level">중</span></div>
-                <div class="bar"><span style="width: 62%"></span></div>
-              </div>
+            </div>
+          </div>
+        </section>
+        <section>
+          <div class="section-inner">
+            <h2>Education</h2>
+            <div class="entry">
+              <p class="entry-title">Claude Academy</p>
+              <p>AI Fluency: Framework and foundations</p>
+              <p class="period">2026.11.26 수료 배지 발급</p>
+            </div>
+            <div class="entry">
+              <p class="entry-title">한국핀테크산업협회(KORFIN)</p>
+              <p>서울시 매력일자리 AI 활용 웹퍼블리셔 & UI개발 과정 · 480시간</p>
+              <p class="period">2026.04.30 ~ 2026.07.31</p>
+              <p>React 프론트엔드 팀 프로젝트 모먹지 수행</p>
+            </div>
+            <div class="entry">
+              <p class="entry-title">중앙정보기술인재개발원</p>
+              <p>디지털 데이터융합 JAVA응용 SW개발자 전문과정 · 900시간</p>
+              <p class="period">2021.05.17 ~ 2021.11.02</p>
+            </div>
+            <div class="entry">
+              <p class="entry-title">동원대학교</p>
+              <p>컴퓨터정보과 졸업 · 전문학사</p>
+              <p class="period">2014.03 ~ 2019.02</p>
             </div>
           </div>
         </section>
@@ -551,3 +615,4 @@
   </div>
 </body>
 </html>
+
