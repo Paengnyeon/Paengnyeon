@@ -290,8 +290,8 @@
       <div class="wrap">
         <p class="eyebrow">FULL-STACK DEVELOPER</p>
         <h1 data-moment="liquid-type"><span class="line">웹 개발자 </span><em>박진원</em>입니다.</h1>
-        <p class="intro">React와 Spring으로 공공기관 포털을 개발합니다.<br>
-          유통 화면을 설계하고 조회 API를 구현했습니다.</p>
+        <p class="intro">시스템 운영과 현장 기술지원을 거쳐<br>
+          지금은 React와 Spring으로 공공기관 포털을 개발합니다.</p>
         <div class="links">
           <a class="btn" href="#distribution-analytics">프로젝트 보기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="btn secondary" href="#experience">경력 보기 <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
@@ -308,19 +308,19 @@
           <div>
             <span class="year">공공 SI · 풀스택 개발</span>
             <h3>공공기관 포털 구축</h3>
-            <p>React로 검색 조건에 따라 차트와 표를 갱신하는 화면을 만들었습니다. Spring Boot로 조회 API를 개발했습니다. 요구사항이 바뀌면 Codex로 관련 화면과 쿼리를 추적해 수정 범위를 정했습니다.</p>
-            <p>개인 프로젝트에서는 가상 데이터로 유통 화면을 재현했습니다. PostgreSQL에서 항목별 수량을 먼저 합산해 조인 단계에서 처리할 행 수를 120,000행에서 4,000행으로 줄였습니다.</p>
+            <p>유통 화면 설계와 조회 API 개발을 맡았습니다. 개발 중에 데이터베이스에는 값이 있는데 화면에는 빈칸으로 보이는 항목을 발견했습니다.</p>
+            <p>쿼리 결과와 API 응답을 화면과 대조해 보니 음수를 누락값으로 처리하는 코드가 원인이었습니다. 음수는 부호를 유지해 합산하도록 수정하고 항목별 값과 총계를 다시 확인했습니다.</p>
             <ul class="stack" aria-label="실무 사용 기술"><li>React</li><li>TypeScript</li><li>ECharts</li><li>Java 17</li><li>Spring Boot</li><li>MyBatis</li><li>PostgreSQL</li></ul>
             <details class="proof">
-              <summary>SQL 실행 시간 비교 · 가상 데이터</summary>
+              <summary>개인 프로젝트에서 검증한 두 가지 사례</summary>
               <ul>
-                <li><strong>조인 전 집계</strong><br>실행 시간 62.365 ms → 51.863 ms</li>
-                <li><strong>조회 기간에 맞는 데이터를 먼저 추출</strong><br>인덱스 탐색 1,002회 → 1회<br>실행 시간 265.076 ms → 9.275 ms</li>
+                <li><strong>지도 요청이 늦어질 때</strong><br>표만 먼저 바뀌면 서로 다른 지역의 자료가 한 화면에 섞입니다. 지도 두 개와 표가 모두 준비된 뒤에 지역을 전환했습니다.</li>
+                <li><strong>쿼리를 바꿨는데 더 느려졌을 때</strong><br>인덱스를 이미 한 번만 읽는 조건에서는 중간 결과를 따로 만들자 실행 시간이 10.563 ms에서 14.960 ms로 늘었습니다. 이 조건에서는 기존 쿼리를 유지했습니다.</li>
               </ul>
-              <p>PostgreSQL 16.15에서 쿼리별로 7회 실행했습니다. 첫 회를 제외한 6회의 중앙값을 비교했습니다. EXCEPT&nbsp;ALL로 대조한 결과, 값과 중복 횟수가 모두 일치했습니다.</p>
+              <p>PostgreSQL 16.15에서 가상 데이터로 측정했습니다. 쿼리마다 7회 실행한 뒤 첫 회를 제외한 6회의 중앙값을 비교했습니다.</p>
             </details>
             <div class="links"><a class="text-link" href="https://github.com/Paengnyeon/distribution-analytics">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
-            <p class="notice">현재 비공개입니다.</p>
+            <p class="notice">개인 프로젝트 화면입니다. 코드는 비공개입니다.</p>
           </div>
           <div class="preview">
             <div class="choices" aria-label="가상 데이터 시연 화면" role="group">
@@ -343,8 +343,8 @@
           <div>
             <span class="year">2026.04 – 2026.07 · 프론트엔드</span>
             <h3>모먹지</h3>
-            <p>모임 조건에 맞는 식당을 추천받고 채팅방에서 투표로 장소를 정하는 서비스입니다.</p>
-            <p>React로 모임 조건 입력, 식당 추천, 투표와 최종 공지 화면을 구현했습니다. 카카오맵을 연동해 장소 검색 결과와 지도 위치를 한 화면에 표시했습니다.</p>
+            <p>모먹지는 채팅방에서 모임 장소를 정하는 서비스입니다. 날짜와 인원, 음식 취향을 입력하면 추천 식당을 놓고 투표할 수 있습니다.</p>
+            <p>React로 모임 조건 입력부터 투표 결과 공지까지 구현했습니다. 장소를 고를 때 검색 결과와 실제 위치를 바로 비교할 수 있도록 카카오맵과 검색 결과를 한 화면에 표시했습니다.</p>
             <ul class="stack" aria-label="프로젝트 기술"><li>React</li><li>JavaScript</li><li>Vite</li><li>Kakao Maps</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
             <div class="links">
               <a class="text-link" href="https://github.com/kanell0304/thein_teamProj">팀 저장소 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
@@ -369,13 +369,13 @@
           <article>
             <span class="year">2021.09 – 2021.10 · 5인 팀</span>
             <h3>Spring B</h3>
-            <p>가구 쇼핑몰의 회원가입과 로그인을 맡았습니다. 아이디 중복 확인 버튼을 누르면 가입 양식도 제출되는 문제를 수정했습니다. 버튼의 기본 동작을 막고 Ajax로 중복 여부만 확인하도록 했습니다.</p>
+            <p>회원가입 화면에서 아이디 중복 확인을 누르면 가입 양식까지 제출됐습니다. 버튼의 기본 동작을 막고 Ajax로 중복 여부만 조회하도록 수정했습니다.</p>
             <a class="text-link" href="https://github.com/Paengnyeon/spring-shoppingmall-project">쇼핑몰 코드 보기 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </article>
           <article>
             <span class="year">2021.07 – 2021.08 · 5인 팀</span>
             <h3>Share Diary</h3>
-            <p>로그인과 세션 관리를 구현했습니다. 개인 일기와 교환 일기 화면에서 함께 쓰는 메뉴를 Figma로 설계했습니다. 공통 레이아웃은 JSP와 CSS로 구현했습니다.</p>
+            <p>로그인 후 다른 일기장으로 옮겨도 인증 상태가 유지되도록 세션을 관리했습니다. 개인 일기와 교환 일기에서 함께 쓰는 메뉴를 Figma로 설계하고 JSP와 CSS로 구현했습니다.</p>
             <a class="text-link" href="https://github.com/Paengnyeon/jsp-share-diary-project">일기 서비스 코드 보기 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </article>
         </div>
@@ -389,10 +389,10 @@
             <p class="year">2026.08.01 – 현재</p>
             <h3>티티엠소프트 <span>사원 · 풀스택 웹 개발</span></h3>
             <h4>포털 제작 및 유통 화면 개발</h4>
-            <p>사용자 요구사항을 검토해 검색 조건과 결과 표를 설계합니다. React와 TypeScript로 화면을 구현하고 Spring Boot로 조회 API를 개발합니다.</p>
-            <p>요구사항이 바뀌면 화면 설계서와 테스트 항목을 수정합니다. QA와 감리에서 발견한 오류를 재현하고 수정 결과를 검증합니다.</p>
+            <p>사용자 요구사항을 바탕으로 검색 조건과 결과 표를 설계합니다. React와 TypeScript로 화면을 구현하고 Spring Boot와 MyBatis로 조회 API를 개발합니다.</p>
+            <p>공통 기능을 수정할 때는 같은 API를 호출하는 화면부터 찾습니다. 변경 범위에 맞춰 설계서와 테스트 항목을 갱신하고 QA와 감리에서 발견한 오류를 수정합니다.</p>
             <h4>데이터 분석 기능 개발</h4>
-            <p>Python으로 예측 모델에 필요한 데이터를 가공합니다. 분석 결과를 웹에서 조회하는 기능을 개발하고 합성 데이터로 테스트합니다.</p>
+            <p>예측 시점 이후의 데이터가 학습에 섞이지 않도록 입력값을 걸러 냈습니다. 예측 결과와 주요 변수를 함께 보여 주는 화면을 개발하고 합성 데이터로 동작을 확인했습니다.</p>
           </article>
           <article class="job">
             <p class="year">2022.11.03 – 2023.06.02</p>
@@ -410,11 +410,11 @@
         <dl>
           <div class="row">
             <dt>화면 개발</dt>
-            <dd><strong>React · TypeScript · Apache ECharts</strong>공통 검색 폼과 표에 화면별 필터와 열 구성을 적용했습니다. ECharts로 조회 결과를 시각화했습니다.</dd>
+            <dd><strong>React · TypeScript · Apache ECharts</strong>검색 조건을 바꿔도 다시 조회하기 전까지는 이전 결과가 화면에 남습니다. 화면과 CSV의 내용이 일치하도록 입력 중인 조건과 마지막 조회 조건을 따로 관리했습니다.</dd>
           </div>
           <div class="row">
             <dt>서버와 데이터</dt>
-            <dd><strong>Java · Spring Boot · MyBatis · PostgreSQL</strong>개인 프로젝트에서 전체 통계와 상세 목록을 분리했습니다. 서버에서 먼저 전체 합계를 구하고 상세 목록만 페이지별로 나눴습니다. 페이지를 넘겨도 차트에는 전체 통계가 유지됩니다.</dd>
+            <dd><strong>Java · Spring Boot · MyBatis · PostgreSQL</strong>목록을 넘길 때마다 차트의 합계가 바뀌지 않도록 전체 결과를 먼저 집계했습니다. 페이지 처리는 상세 목록에만 적용했습니다.</dd>
           </div>
           <div class="row">
             <dt>예측 모델</dt>
@@ -422,11 +422,11 @@
           </div>
           <div class="row">
             <dt>AI 활용</dt>
-            <dd><strong>Codex · Claude Code</strong>업무용 지침을 해당 프로젝트에만 적용하도록 Codex 하네스를 설정했습니다. 작업 폴더와 대화가 속한 프로젝트를 대조하는 훅을 오프라인 테스트 11건으로 검증했습니다.</dd>
+            <dd><strong>Codex · Claude Code</strong>업무용 지침이 개인 작업에 적용되지 않도록 Codex 하네스를 프로젝트별로 분리했습니다. Codex로 호출 경로를 추적하고, 수정할 파일과 테스트할 화면은 직접 정했습니다.</dd>
           </div>
           <div class="row">
             <dt>협업과 검증</dt>
-            <dd><strong>GitLab · Docker · GitHub Actions</strong>GitLab에서 변경 사항을 공유하고 Docker 환경에서 동작을 확인했습니다. 개인 프로젝트에서는 GitHub Actions로 프론트엔드 14건, 서버 16건, 브라우저 6건의 테스트를 자동화했습니다.</dd>
+            <dd><strong>GitLab · Docker · GitHub Actions</strong>GitLab으로 변경 사항을 공유하고 Docker 환경에서 동작을 확인했습니다. 개인 프로젝트에서는 GitHub Actions로 테스트 36건을 실행합니다. 네트워크 오류와 동시 저장도 검사합니다.</dd>
           </div>
         </dl>
       </div>
