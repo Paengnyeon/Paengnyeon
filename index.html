@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>박진원 | 공공 SI 웹 개발자</title>
-  <meta name="description" content="공공 SI 유통 파트의 화면 설계·웹 개발과 React 팀 프로젝트를 경험한 박진원의 포트폴리오입니다.">
+  <title>박진원 | React·TypeScript, Java·Spring 풀스택 웹 개발자</title>
+  <meta name="description" content="박진원의 풀스택 개발 포트폴리오입니다. 석유 유통 내부포털과 상황판, 조회 API와 SQL 최적화, 선박 정비·조달 리스크 예측 기능 개발 경험을 소개합니다.">
   <style>
     :root {
       --blue: #74c7ec;
@@ -42,7 +42,7 @@
     .hero {
       background: var(--blue);
       border-top: 7px solid var(--blue-dark);
-      color: #fff;
+      color: #123c51;
       box-shadow: var(--shadow);
     }
 
@@ -86,7 +86,7 @@
       margin: 6px 0 0;
       font-size: 17px;
       font-weight: 700;
-      color: rgba(255,255,255,0.92);
+      color: #123c51;
     }
 
     .blog-button {
@@ -159,7 +159,7 @@
     }
 
     .period {
-      color: var(--blue-dark);
+      color: #166489;
       font-size: 13px;
       font-weight: 800;
     }
@@ -268,9 +268,9 @@
       margin-bottom: 10px;
       padding: 4px 9px;
       border-radius: 999px;
-      background: var(--blue-dark);
+      background: #18688d;
       color: #fff;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
     }
 
@@ -328,7 +328,7 @@
     .project-link {
       display: inline-flex;
       margin-top: 14px;
-      color: var(--blue-dark);
+      color: #166489;
       font-size: 13px;
       font-weight: 800;
     }
@@ -344,7 +344,7 @@
       padding: 4px 8px;
       border-radius: 999px;
       background: var(--panel);
-      color: #287fa9;
+      color: #166489;
       font-size: 12px;
       font-weight: 800;
     }
@@ -356,6 +356,45 @@
       font-size: 13px;
       text-align: center;
     }
+
+    .main, .side, .wrap section, .project { min-width: 0; }
+    .wrap, .role { word-break: keep-all; overflow-wrap: anywhere; }
+    .project-link:hover, .demo-images a:hover, .jump-links a:hover { text-decoration: underline; }
+    .jump-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
+    .jump-links a, .demo-images a, .demo-preview summary {
+      color: #126184;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    #distribution-analytics, #experience, #momeogji { scroll-margin-top: 18px; }
+    #distribution-analytics h3 { font-size: 21px; line-height: 1.45; }
+    .risk-title { margin-top: 22px; }
+    .demo-preview { padding: 22px; background: #fff; border-top: 1px solid #ccebf7; }
+    .demo-preview h4 { margin: 0 0 6px; font-size: 16px; color: #263f4b; }
+    .demo-images {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 24px;
+    }
+    .demo-images a { display: grid; gap: 8px; text-align: center; }
+    .demo-images img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1600 / 1460;
+      object-fit: contain;
+      background: #081930;
+      border: 1px solid #ccdfeb;
+      border-radius: 6px;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .demo-preview summary { cursor: pointer; padding: 10px 0; }
+    .demo-preview details p { margin-bottom: 12px; }
+    .repo-access { border-top: 1px solid var(--line); margin-top: 6px; }
+    .repo-access p { font-size: 13px; margin-top: 3px; }
+    .repo-access a { overflow-wrap: anywhere; }
+    .skills .entry-title { font-size: 14px; }
 
     @media (max-width: 860px) {
       .hero-inner {
@@ -391,8 +430,10 @@
         padding: 22px;
       }
 
-      .project-grid {
-        grid-template-columns: 1fr;
+      .demo-preview, .project-featured-content { padding: 16px; }
+      .demo-images img { aspect-ratio: auto; }
+      .demo-images, .project-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .project-gallery {
@@ -410,7 +451,7 @@
           <img class="avatar" src="assets/logo.png" alt="Paengnyeon 로고">
           <div>
             <h1>박진원</h1>
-            <p class="role">공공 SI 웹 개발자 · Java / JavaScript</p>
+            <p class="role">React·TypeScript, Java·Spring 풀스택 웹 개발자</p>
           </div>
         </div>
         <a class="blog-button" href="https://github.com/Paengnyeon" aria-label="GitHub 방문">↗ GitHub 방문</a>
@@ -423,31 +464,41 @@
           <div class="section-inner">
             <h2>About Me</h2>
             <p>
-              티티엠소프트에서 공공 SI 석유통합관제시스템의 유통 파트 화면 정의와 웹 개발을 담당하고 있습니다.
-              고객 요구사항을 조회 조건과 화면 구성으로 구체화하고, 설계 산출물 작성과 수정 요청에 대응합니다.
-              시스템 운영·기술지원 경험과 Java / Spring, React 팀 프로젝트 경험을 바탕으로 사용자 업무 흐름을 이해하며 개발합니다.
+              석유 유통 데이터를 다루는 웹 개발자 박진원입니다. 제지공장에서 계근·수분측정 시스템을 운영하며 사용자가 어떤 순서로 일하는지 배웠습니다.
+              지금은 React로 화면을 만들고 Java와 PostgreSQL로 조회 기능을 개발합니다. 화면에서 숫자가 빠지면 API 응답과 원천 데이터를 대조해 원인을 찾습니다.
             </p>
+            <nav class="jump-links" aria-label="포트폴리오 바로가기">
+              <a href="#distribution-analytics">석유 유통 프로젝트 ↓</a>
+              <a href="#momeogji">모먹지 ↓</a>
+              <a href="#experience">경력 ↓</a>
+            </nav>
           </div>
         </section>
 
-        <section>
+        <section id="experience">
           <div class="section-inner">
             <h2>Experience</h2>
             <div class="entry">
               <p class="entry-title">㈜티티엠소프트 · 사원</p>
               <p class="period">2026.08.01 ~ 현재</p>
-              <p class="entry-summary">공공기관 석유통합관제시스템 구축 · 유통 파트</p>
+              <p class="entry-summary">공공기관 통합관제시스템 · 석유 유통 파트</p>
               <ul class="detail-list">
-                <li>상황판·내부포털·대국민포털의 담당 화면 및 기능 개발</li>
-                <li>유통종합현황의 통계·상세 목록, 공급·판매 검색 조건 검토</li>
-                <li>유가보조금 비교·월별 통계, 탱크로리 차량 조회 요구사항 정리</li>
-                <li>화면설계서(PPT·HTML), 기능목록, 인터페이스설계서, 프로그램명세서 작성·수정</li>
-                <li>고객 요구사항 변경 및 QA·감리 관련 수정 요청 대응</li>
+                <li>상황판의 유통 흐름, 업체 수, 주간 재고·판매량 위젯과 수급균형 지도 개발</li>
+                <li>내부포털 입하·판매·재고·정산·운송 화면, 조회 API와 집계 SQL 개발</li>
+                <li>대국민포털의 유통 정보 제공 범위와 화면별 기능 정리</li>
+                <li>화면설계서, 기능목록, 인터페이스설계서와 프로그램명세서 작성 및 QA·감리 대응</li>
               </ul>
               <div class="status-list" aria-label="담당 영역 개발 현황">
                 <span class="status-label">상황판 · 담당 개발 완료</span>
                 <span class="status-label status-ongoing">내부포털·대국민포털 · 진행 중</span>
               </div>
+              <p class="entry-summary risk-title">선박 정비·조달 리스크 예측 · 개발 및 검증 중</p>
+              <ul class="detail-list">
+                <li>발주 전 이력으로 납기 지연·가격 상승·공급 차질을 평가하도록 Python 모델과 DB 연계</li>
+                <li>시간순으로 학습·평가 데이터를 분리하고 XGBoost와 LightGBM 비교</li>
+                <li>SHAP 주요 영향 요인을 표시하는 평가 화면 개발 및 실행 이력 저장</li>
+              </ul>
+              <p class="stack-note">합성 데이터로 학습부터 화면 표시까지 확인했습니다. 실제 업무 데이터의 성능 평가와 현업 기준 확정은 진행 중입니다.</p>
             </div>
             <div class="entry">
               <p class="entry-title">디엔시티㈜ · 기술연구소 연구원</p>
@@ -466,11 +517,57 @@
           <div class="section-inner">
             <h2>Projects</h2>
             <div class="project-grid">
-              <article class="project project-featured">
+              <article class="project project-featured" id="distribution-analytics">
+                <div class="project-featured-content">
+                  <span class="project-status">실무 프로젝트 · 풀스택 개발</span>
+                  <h3>석유 유통 현황 분석 · 내부포털과 상황판</h3>
+                  <p>입하량과 판매량을 지역·유종별로 조회하는 화면과 API를 개발했습니다. 같은 업체가 여러 유종을 취급할 때 물량은 유종별로 합산하고, 업체 수는 한 곳으로 집계했습니다.</p>
+                  <ul class="detail-list">
+                    <li><strong>내부포털</strong>에서 입력 중인 조건과 마지막으로 조회한 조건을 분리해 표와 그래프가 같은 기간의 실적을 보여 주도록 했습니다.</li>
+                    <li><strong>상황판</strong>에서 시도 지도, 시군구 지도, 내역표가 모두 준비되면 지역과 유종을 함께 전환했습니다. 차감 물량을 뜻하는 음수가 집계에서 빠지던 오류도 수정했습니다.</li>
+                    <li><strong>SQL 최적화</strong>를 위해 유가보조금 지급자료를 건마다 조회하던 쿼리를 바꿔 대상 기간의 자료를 한 번 읽고 대조하도록 했습니다.</li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Apache ECharts</span>
+                    <span class="tag">Java 17</span>
+                    <span class="tag">Spring Boot</span>
+                    <span class="tag">MyBatis</span>
+                    <span class="tag">PostgreSQL</span>
+                  </div>
+                </div>
+                <div class="demo-preview">
+                  <h4>가상 데이터로 재현한 화면</h4>
+                  <p>내부포털 메뉴 5개와 상황판 위젯 7개를 구현했습니다. 이미지를 선택하면 원본 크기로 볼 수 있습니다.</p>
+                  <div class="demo-images">
+                    <a href="docs/distribution/home.png" target="_blank" rel="noopener">
+                      <img src="docs/distribution/home.png" width="1600" height="1460" alt="종합 현황의 8주간 입출고 추이와 업태별 출고 비중, 거래 내역">
+                      <span>내부포털 · 종합 현황 <span aria-hidden="true">↗</span><span class="sr-only"> 새 창</span></span>
+                    </a>
+                    <a href="docs/distribution/dashboard.png" target="_blank" rel="noopener">
+                      <img src="docs/distribution/dashboard.png" width="1600" height="1248" alt="상황판의 유통 흐름, 업체 수, 재고와 판매량, 지역별 수급 지도와 내역표">
+                      <span>상황판 · 수급균형 <span aria-hidden="true">↗</span><span class="sr-only"> 새 창</span></span>
+                    </a>
+                  </div>
+                  <h4>가상 데이터 검증 결과</h4>
+                  <p>PostgreSQL 실행계획에서 지급자료 인덱스 탐색이 <strong>1,002회에서 1회</strong>로 줄었습니다. 변경 전후의 결과 999행을 양방향으로 비교해 중복 건수까지 일치함을 확인했습니다.</p>
+                  <details>
+                    <summary>실행계획 비교와 자동 테스트</summary>
+                    <p>발생일을 문자에서 날짜로 변환하는 조건에서 반복 탐색이 발생했습니다. 날짜형으로 저장하고 통계를 수집한 경우에는 기존 쿼리도 한 번만 탐색해 중간 결과를 따로 만드는 쪽이 더 느렸습니다.</p>
+                    <p>GitHub Actions에서 프론트엔드 14건, 서버 16건, Chrome 6건을 검증했습니다. 차트 로딩 실패, 지도 재시도, 설정 저장 중 연결 끊김도 브라우저에서 재현했습니다.</p>
+                  </details>
+                  <div class="repo-access">
+                    <a class="project-link" href="https://github.com/Paengnyeon/distribution-analytics">GitHub · distribution-analytics ↗</a>
+                    <p>비공개 기간에는 접근 권한이 있는 계정으로만 열 수 있습니다.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="project project-featured" id="momeogji">
                 <div class="project-featured-content">
                   <span class="project-status">교육 팀 프로젝트 · 프론트엔드</span>
                   <h3>모먹지 (Momeogji)</h3>
-                  <p>모임 조건 입력부터 음식점 추천, 후보 투표와 최종 공지까지 이어지는 서비스입니다. 서울시·KORFIN(THEIN) 핀테크 교육 팀 프로젝트에서 React 기반 프론트엔드 화면 구성·구현을 맡았습니다.</p>
+                  <p>모임 조건 입력부터 음식점 추천, 후보 투표와 최종 공지까지 이어지는 서비스입니다. 서울시·한국핀테크산업협회 웹·UI 개발 과정에서 React 기반 프론트엔드 화면 구성·구현을 맡았습니다.</p>
                   <ul class="detail-list">
                     <li>채팅방 내 기능 제안 및 날짜·시간·장소·인원·목적·음식 선호 입력 화면</li>
                     <li>단계별 입력값과 진행 상태를 관리하는 화면 흐름</li>
@@ -554,7 +651,7 @@
             <h2>Information</h2>
             <ul class="info-list">
               <li><span class="dot"></span><span>㈜티티엠소프트 재직 중</span></li>
-              <li><span class="dot"></span><span>공공 SI · 화면 정의 및 웹 개발</span></li>
+              <li><span class="dot"></span><span>공공 SI · 풀스택 웹 개발</span></li>
               <li><span class="dot"></span><a href="https://github.com/Paengnyeon">github.com/Paengnyeon</a></li>
             </ul>
           </div>
@@ -564,20 +661,28 @@
             <h2>Skills in Practice</h2>
             <div class="skills">
               <div>
-                <p class="entry-title">React · JavaScript · Vite</p>
-                <p>모먹지의 단계별 입력, 지도 확인, 추천 결과·투표 UI와 화면 상태 관리</p>
+                <p class="entry-title">React · TypeScript · ECharts</p>
+                <p>유통 통계 조회, 지도와 내역표 연동, 조회 조건과 결과 상태 관리</p>
               </div>
               <div>
-                <p class="entry-title">Java · JSP · Spring MVC</p>
-                <p>교육 프로젝트의 로그인·회원가입, Ajax 중복 확인 및 세션 흐름</p>
+                <p class="entry-title">Java · Spring Boot · MyBatis</p>
+                <p>기간·지역·유종별 조회 API 개발과 공통 집계 로직 구현</p>
               </div>
               <div>
-                <p class="entry-title">HTML · CSS · Figma</p>
-                <p>프로젝트 화면 구성, 공통 레이아웃과 UI 스타일 작업</p>
+                <p class="entry-title">PostgreSQL</p>
+                <p>실행계획을 비교해 반복 조회를 줄이고 합계와 중복 건수 검증</p>
               </div>
               <div>
-                <p class="entry-title">MariaDB · Git / GitHub</p>
-                <p>교육 프로젝트의 회원 데이터 연동과 팀 소스 관리</p>
+                <p class="entry-title">Python · pandas · scikit-learn</p>
+                <p>거래 이력 가공, 예측 모델 학습·추론과 결과 검증</p>
+              </div>
+              <div>
+                <p class="entry-title">GitLab · Docker · GitHub Actions</p>
+                <p>실무에서 MR 협업과 로컬 빌드, 개인 프로젝트에서 자동 테스트 구성</p>
+              </div>
+              <div>
+                <p class="entry-title">Codex · AI 개발 도구 활용</p>
+                <p>업무 프로젝트에만 하네스를 적용하고 화면에서 SQL까지 변경 범위를 추적했습니다. 공통 서버를 수정할 때는 상황판에 영향을 주는 API와 테스트 결과를 직접 확인했습니다.</p>
               </div>
             </div>
           </div>
