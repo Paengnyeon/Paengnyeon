@@ -1,38 +1,40 @@
 # 박진원 | 웹 개발자
 
-React와 Spring으로 공공기관 포털을 개발합니다. 유통 화면 설계부터 조회 API 구현, 집계 오류 수정까지 맡고 있습니다.
+React와 Spring Boot로 공공기관 포털의 유통 화면과 조회 API를 개발합니다.
 
-[포트폴리오](https://paengnyeon.github.io/Paengnyeon/) · [경력](https://paengnyeon.github.io/Paengnyeon/#experience) · [기술 활용 경험](https://paengnyeon.github.io/Paengnyeon/#skills)
+[포트폴리오](https://paengnyeon.github.io/Paengnyeon/) · [경력](https://paengnyeon.github.io/Paengnyeon/#experience) · [원격 키 입력 오류 수정 내역](https://github.com/Paengnyeon/AgentScreenGuard/commit/4b856aa265b9b753a7e540317b57679e092425b9)
 
-## 대표 프로젝트
+## 원본에 값이 있는데 왜 합계가 비었을까
 
-### [유통 화면과 대시보드](https://paengnyeon.github.io/Paengnyeon/#distribution-analytics)
+조회 결과에 음수가 하나라도 있으면 화면에 합계 대신 `-`가 나왔습니다. 처음에는 음수만 제외하려고 했습니다. Codex도 같은 방법을 제안했습니다.
 
-포털 개발 경험을 바탕으로 만든 개인 프로젝트입니다. 화면에는 가상 데이터를 사용합니다.
+그런데 차감분을 무시하면 합계가 실제보다 커집니다. 코드 수정은 보류하고 Codex에 같은 조건으로 음수를 포함한 합계를 먼저 조회해 달라고 했습니다. 원본과 대조한 뒤 SQL과 React 양쪽에서 음수를 부호 그대로 더하도록 수정했습니다. 수정 후에는 API 응답과 화면의 항목별 값, 총계를 다시 맞춰 봤습니다.
 
-지도보다 표가 먼저 바뀌면 서로 다른 지역의 데이터가 한 화면에 섞입니다. 두 지도와 표가 모두 준비된 시점에 지역을 바꾸도록 구현했습니다. 지도 요청을 강제로 끊어 재시도와 다음 지역 전환을 테스트했습니다.
+[유통 화면과 대시보드](https://paengnyeon.github.io/Paengnyeon/#distribution-analytics)는 실무에서 다룬 문제를 가상 데이터로 재현한 개인 프로젝트입니다. [코드와 테스트](https://github.com/Paengnyeon/distribution-analytics#readme)는 비공개입니다.
 
-[화면 보기](https://paengnyeon.github.io/Paengnyeon/#distribution-analytics) · [코드와 테스트](https://github.com/Paengnyeon/distribution-analytics#readme) (비공개)
+## AI로 테스트를 작성할 때
+
+CSV 다운로드 테스트에 이런 순서를 넣었습니다. **목록 2쪽에서 검색 조건만 바꾸고, 다시 조회하지 않은 채 파일을 받습니다.** 이때 파일은 마지막으로 조회한 조건을 따라야 합니다.
+
+제가 이 순서와 기대 결과를 정하고 Codex로 테스트 초안을 작성했습니다. 파일을 직접 열어 가상 데이터 104행이 모두 있는지, 각 행의 주차와 분류가 마지막 조회 조건과 일치하는지 검사합니다.
+
+GitHub Actions로 프론트엔드 14건, 서버 16건, Chrome 통합 테스트 6건을 실행합니다.
+
+## 공개 코드
+
+| 프로젝트 | 제가 맡은 부분 |
+| --- | --- |
+| [Screen Guard](https://github.com/Paengnyeon/AgentScreenGuard/commit/4b856aa265b9b753a7e540317b57679e092425b9) | 원격에서 Ctrl을 놓아도 눌린 상태로 남는 오류 수정. 개인 포크의 작업 브랜치에서 좌우 Ctrl과 Alt를 로컬로 검증 |
+| [Spring B](https://github.com/Paengnyeon/spring-shoppingmall-project/blob/main/B/src/main/webapp/WEB-INF/views/join.jsp) | 회원가입과 로그인 화면. 아이디가 중복되면 입력값을 유지하고 가입에 성공하면 로그인 화면으로 이동 |
+| [Share Diary](https://github.com/Paengnyeon/jsp-share-diary-project/blob/master/shareDiary/src/main/webapp/index.jsp) | JSP 메인 화면과 공통 메뉴. 공개 일기와 게시판의 최근 글을 나눠 표시하고 사진이 없는 글에는 기본 이미지 적용 |
 
 ### [모먹지](https://paengnyeon.github.io/Paengnyeon/#momeogji)
 
-모임 장소를 정하는 서비스에서 React 프론트엔드를 맡았습니다. 카카오맵으로 장소를 검색하고 추천받은 식당에 투표하는 화면을 구현했습니다. 모임 조건 입력부터 최종 공지까지 단계별로 진행 상태를 관리했습니다.
+모임 장소를 정하는 서비스의 React 화면을 맡았습니다. 장소를 고를 때 검색 결과와 카카오맵을 한 화면에서 비교할 수 있게 했습니다. 모임 조건 입력부터 식당 투표, 결과 공지까지 단계별로 화면을 구현했습니다.
 
 <img src="docs/momeogji/momeogji_ui_flow.png" alt="모먹지에서 모임 조건을 입력하고 식당을 선택하는 과정" width="100%">
 
 [팀 저장소](https://github.com/kanell0304/thein_teamProj) · [프로젝트 문서](https://app.notion.com/p/39cdb803401e80439ff5ebceceaffdc9)
-
-## 팀 프로젝트
-
-| 프로젝트 | 맡은 일 |
-| --- | --- |
-| [Spring B](https://github.com/Paengnyeon/spring-shoppingmall-project) | 회원가입과 로그인 구현. 중복 확인 버튼의 기본 제출 동작을 막고 Ajax로 아이디 중복 여부만 조회 |
-| [Share Diary](https://github.com/Paengnyeon/jsp-share-diary-project) | JSP 로그인과 세션 관리 구현. Figma로 설계한 공통 메뉴와 메인 화면에 CSS 적용 |
-
-## 개발과 검증
-
-- **AI 활용**　업무용 지침이 개인 프로젝트에 적용되지 않도록 Codex 하네스를 분리했습니다. 작업 폴더와 대화 소속을 확인하는 훅을 오프라인 테스트 11건으로 검증했습니다.
-- **테스트 자동화**　개인 프로젝트에서 GitHub Actions로 프론트엔드 14건, 서버 16건, Chrome 통합 테스트 6건을 실행합니다.
 
 <details>
 <summary>경력, 교육 및 팀 프로젝트 자료</summary>
