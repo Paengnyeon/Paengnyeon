@@ -147,6 +147,8 @@
     details[open] summary::after { content: "−"; }
     summary:hover { color: var(--accent); }
     summary:focus-visible { outline-offset: -3px; background: var(--surface); }
+    .proof li { padding-bottom: 12px; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .proof strong { color: var(--ink); }
     details p { padding-bottom: 18px; font-size: 16px; }
     .notice { font-size: 14px; }
     .phone-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(8px, 1vw, 16px); align-items: center; }
@@ -288,8 +290,8 @@
       <div class="wrap">
         <p class="eyebrow">FULL-STACK DEVELOPER</p>
         <h1 data-moment="liquid-type"><span class="line">웹 개발자 </span><em>박진원</em>입니다.</h1>
-        <p class="intro">시스템 운영과 현장 기술지원으로 일을 시작했습니다.<br>
-          지금은 React와 Spring으로 포털 화면과 조회 API를 만듭니다.</p>
+        <p class="intro">React와 Spring으로 공공기관 포털을 개발합니다.<br>
+          유통 화면을 설계하고 조회 API를 구현했습니다.</p>
         <div class="links">
           <a class="btn" href="#distribution-analytics">프로젝트 보기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="btn secondary" href="#experience">경력 보기 <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
@@ -305,17 +307,20 @@
         <article class="feature">
           <div>
             <span class="year">공공 SI · 풀스택 개발</span>
-            <h3>포털 제작 및 유통 화면 개발</h3>
-            <p>공공기관 포털의 유통 화면을 맡았습니다. 사용자가 정보를 찾는 순서에 맞춰 화면을 설계하고 조회 API와 SQL을 작성했습니다.</p>
-            <p>이 경험을 바탕으로 가상 데이터를 조회하는 개인 프로젝트를 만들었습니다. 차트와 표가 같은 조회 결과를 사용해 조건을 바꾸면 두 곳에 함께 반영됩니다.</p>
+            <h3>공공기관 포털 구축</h3>
+            <p>React로 검색 조건에 따라 차트와 표를 갱신하는 화면을 만들었습니다. Spring Boot로 조회 API를 개발했습니다. 요구사항이 바뀌면 Codex로 관련 화면과 쿼리를 추적해 수정 범위를 정했습니다.</p>
+            <p>개인 프로젝트에서는 가상 데이터로 유통 화면을 재현했습니다. PostgreSQL에서 항목별 수량을 먼저 합산해 조인 단계에서 처리할 행 수를 120,000행에서 4,000행으로 줄였습니다.</p>
             <ul class="stack" aria-label="실무 사용 기술"><li>React</li><li>TypeScript</li><li>ECharts</li><li>Java 17</li><li>Spring Boot</li><li>MyBatis</li><li>PostgreSQL</li></ul>
             <details class="proof">
-              <summary>조회와 저장 기능을 테스트한 방법</summary>
-              <p>처음 조회한 결과와 다음 페이지의 합계가 일치하는지, 응답이 늦게 도착해도 화면이 뒤섞이지 않는지 확인했습니다. 저장 도중 연결이 끊겼을 때 입력한 내용이 남는지도 브라우저에서 테스트했습니다.</p>
-              <p>SQL은 별도의 가상 데이터로 실행계획을 비교했습니다. 쿼리를 수정한 뒤에는 중복된 행까지 포함해 이전과 결과가 같은지 양방향으로 대조했습니다.</p>
+              <summary>SQL 실행 시간 비교 · 가상 데이터</summary>
+              <ul>
+                <li><strong>조인 전 집계</strong><br>실행 시간 62.365 ms → 51.863 ms</li>
+                <li><strong>조회 기간에 맞는 데이터를 먼저 추출</strong><br>인덱스 탐색 1,002회 → 1회<br>실행 시간 265.076 ms → 9.275 ms</li>
+              </ul>
+              <p>PostgreSQL 16.15에서 쿼리별로 7회 실행했습니다. 첫 회를 제외한 6회의 중앙값을 비교했습니다. EXCEPT&nbsp;ALL로 대조한 결과, 값과 중복 횟수가 모두 일치했습니다.</p>
             </details>
             <div class="links"><a class="text-link" href="https://github.com/Paengnyeon/distribution-analytics">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
-            <p class="notice">현재 비공개로, 접근 권한이 있어야 열 수 있습니다.</p>
+            <p class="notice">현재 비공개입니다.</p>
           </div>
           <div class="preview">
             <div class="choices" aria-label="가상 데이터 시연 화면" role="group">
@@ -338,8 +343,8 @@
           <div>
             <span class="year">2026.04 – 2026.07 · 프론트엔드</span>
             <h3>모먹지</h3>
-            <p>모임에서 어디로 갈지 정하는 과정을 채팅방에 담았습니다. 날짜와 인원, 장소, 음식 취향을 입력하고 식당 후보에 투표한 뒤 최종 약속을 공지하는 서비스입니다.</p>
-            <p>React로 단계별 입력 화면을 만들고 다음 단계에서도 선택한 값이 유지되도록 상태를 관리했습니다. 카카오맵 장소 검색과 추천 이유를 담은 식당 카드, 투표와 재추천 화면도 맡았습니다.</p>
+            <p>모임 조건에 맞는 식당을 추천받고 채팅방에서 투표로 장소를 정하는 서비스입니다.</p>
+            <p>React로 모임 조건 입력, 식당 추천, 투표와 최종 공지 화면을 구현했습니다. 카카오맵을 연동해 장소 검색 결과와 지도 위치를 한 화면에 표시했습니다.</p>
             <ul class="stack" aria-label="프로젝트 기술"><li>React</li><li>JavaScript</li><li>Vite</li><li>Kakao Maps</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
             <div class="links">
               <a class="text-link" href="https://github.com/kanell0304/thein_teamProj">팀 저장소 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
@@ -364,13 +369,13 @@
           <article>
             <span class="year">2021.09 – 2021.10 · 5인 팀</span>
             <h3>Spring B</h3>
-            <p>Spring MVC 기반 가구 쇼핑몰에서 회원가입과 로그인 화면을 개발했습니다. Ajax로 아이디 중복을 확인하고 세션의 인증 상태에 따라 이동할 페이지를 구분했습니다.</p>
+            <p>가구 쇼핑몰의 회원가입과 로그인을 맡았습니다. 아이디 중복 확인 버튼을 누르면 가입 양식도 제출되는 문제를 수정했습니다. 버튼의 기본 동작을 막고 Ajax로 중복 여부만 확인하도록 했습니다.</p>
             <a class="text-link" href="https://github.com/Paengnyeon/spring-shoppingmall-project">쇼핑몰 코드 보기 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </article>
           <article>
             <span class="year">2021.07 – 2021.08 · 5인 팀</span>
             <h3>Share Diary</h3>
-            <p>개인 일기와 교환 일기를 함께 쓰는 JSP 서비스입니다. 로그인 화면을 DB와 연결하고 세션 처리를 구현했습니다. Figma로 설계한 공통 메뉴와 레이아웃은 CSS로 옮겼습니다.</p>
+            <p>로그인과 세션 관리를 구현했습니다. 개인 일기와 교환 일기 화면에서 함께 쓰는 메뉴를 Figma로 설계했습니다. 공통 레이아웃은 JSP와 CSS로 구현했습니다.</p>
             <a class="text-link" href="https://github.com/Paengnyeon/jsp-share-diary-project">일기 서비스 코드 보기 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </article>
         </div>
@@ -384,16 +389,16 @@
             <p class="year">2026.08.01 – 현재</p>
             <h3>티티엠소프트 <span>사원 · 풀스택 웹 개발</span></h3>
             <h4>포털 제작 및 유통 화면 개발</h4>
-            <p>사용자가 어떤 정보를 찾고 어떤 순서로 확인하는지 정리해 화면과 조회 기능을 설계합니다. React와 TypeScript로 화면을 만들고 Java와 Spring으로 API를 개발합니다.</p>
-            <p>기능이 바뀌면 관련 코드와 SQL을 함께 살펴봅니다. 변경한 내용은 설계서와 테스트 결과에 반영하고 QA와 감리에도 대응합니다.</p>
+            <p>사용자 요구사항을 검토해 검색 조건과 결과 표를 설계합니다. React와 TypeScript로 화면을 구현하고 Spring Boot로 조회 API를 개발합니다.</p>
+            <p>요구사항이 바뀌면 화면 설계서와 테스트 항목을 수정합니다. QA와 감리에서 발견한 오류를 재현하고 수정 결과를 검증합니다.</p>
             <h4>데이터 분석 기능 개발</h4>
-            <p>Python으로 데이터를 가공하고 분석 결과를 웹 화면에 연결합니다. 기능을 점검할 때는 합성 데이터를 사용합니다.</p>
+            <p>Python으로 예측 모델에 필요한 데이터를 가공합니다. 분석 결과를 웹에서 조회하는 기능을 개발하고 합성 데이터로 테스트합니다.</p>
           </article>
           <article class="job">
             <p class="year">2022.11.03 – 2023.06.02</p>
             <h3>디엔시티 <span>기술연구소 연구원 · 시스템 운영</span></h3>
-            <p>공장 관리 시스템을 운영하며 고객 문의를 원격과 현장에서 처리했습니다. 사용자가 겪은 문제를 같은 순서로 재현한 뒤 프로그램 설정과 데이터가 전달되는 과정을 확인했습니다.</p>
-            <p>신규 시스템 도입을 지원하고 ERP와 연동할 데이터의 구조를 검토했습니다.</p>
+            <p>공장 관리 시스템 운영과 원격·현장 기술지원을 맡았습니다. 장애가 발생하면 사용자의 작업 순서에 따라 문제를 재현하고 데이터 연동 상태를 점검했습니다.</p>
+            <p>신규 시스템 도입 과정에서 관련 부서와 ERP 연동 항목을 검토했습니다.</p>
           </article>
         </div>
       </div>
@@ -401,27 +406,27 @@
 
     <section class="panel" id="skills">
       <div class="wrap columns">
-        <h2><span class="label">Skills</span>기술과 활용</h2>
+        <h2><span class="label">Skills</span>기술 활용 경험</h2>
         <dl>
           <div class="row">
             <dt>화면 개발</dt>
-            <dd><strong>React · TypeScript · Apache ECharts</strong>여러 화면에서 반복되는 입력 폼과 표는 공통 컴포넌트로 만들고, 화면마다 필요한 조건과 표시 방식을 분리합니다.</dd>
+            <dd><strong>React · TypeScript · Apache ECharts</strong>공통 검색 폼과 표에 화면별 필터와 열 구성을 적용했습니다. ECharts로 조회 결과를 시각화했습니다.</dd>
           </div>
           <div class="row">
             <dt>서버와 데이터</dt>
-            <dd><strong>Java · Spring Boot · MyBatis · PostgreSQL</strong>조회 API를 만들고 SQL의 실행계획을 살펴봅니다. 조회 시간을 줄인 뒤에도 같은 조건에서 결과가 달라지지 않았는지 확인합니다.</dd>
+            <dd><strong>Java · Spring Boot · MyBatis · PostgreSQL</strong>개인 프로젝트에서 전체 통계와 상세 목록을 분리했습니다. 서버에서 먼저 전체 합계를 구하고 상세 목록만 페이지별로 나눴습니다. 페이지를 넘겨도 차트에는 전체 통계가 유지됩니다.</dd>
           </div>
           <div class="row">
             <dt>예측 모델</dt>
-            <dd><strong>Python · pandas · scikit-learn · XGBoost · LightGBM</strong>학습과 평가에 사용할 데이터를 구분하고 모델별 결과를 비교했습니다. 예측값에 영향을 준 요인을 SHAP으로 확인했습니다.</dd>
+            <dd><strong>Python · pandas · scikit-learn · XGBoost · LightGBM</strong>학습용 데이터와 평가용 데이터를 분리해 모델별 예측 성능을 비교했습니다. 각 변수가 예측값에 미친 영향은 SHAP으로 분석했습니다.</dd>
           </div>
           <div class="row">
             <dt>AI 활용</dt>
-            <dd><strong>Codex · Claude Code</strong>프로젝트마다 AI가 따를 개발 지침과 검증 절차를 정합니다. 변경이 필요한 코드를 찾고 테스트를 작성할 때 AI를 쓰고, 실제 동작과 결과는 직접 확인합니다.</dd>
+            <dd><strong>Codex · Claude Code</strong>업무용 지침을 해당 프로젝트에만 적용하도록 Codex 하네스를 설정했습니다. 작업 폴더와 대화가 속한 프로젝트를 대조하는 훅을 오프라인 테스트 11건으로 검증했습니다.</dd>
           </div>
           <div class="row">
             <dt>협업과 검증</dt>
-            <dd><strong>GitLab · Docker · GitHub Actions</strong>팀에서는 작업 브랜치와 MR로 변경 사항을 공유하고 Docker로 빌드해 화면을 확인합니다. 개인 프로젝트에서는 커밋을 올릴 때마다 서버와 브라우저 테스트가 실행되도록 구성했습니다.</dd>
+            <dd><strong>GitLab · Docker · GitHub Actions</strong>GitLab에서 변경 사항을 공유하고 Docker 환경에서 동작을 확인했습니다. 개인 프로젝트에서는 GitHub Actions로 프론트엔드 14건, 서버 16건, 브라우저 6건의 테스트를 자동화했습니다.</dd>
           </div>
         </dl>
       </div>
@@ -436,11 +441,11 @@
           </div>
           <div class="row">
             <dt>한국핀테크산업협회<span class="year">2026.04.30 – 2026.07.31</span></dt>
-            <dd><strong>서울시 매력일자리 AI 활용 웹퍼블리셔·UI 개발 과정</strong>480시간 동안 웹 퍼블리싱과 Spring Boot, PostgreSQL을 익히고 팀 프로젝트 모먹지의 React 화면을 개발했습니다.</dd>
+            <dd><strong>서울시 매력일자리 AI 활용 웹퍼블리셔·UI 개발 과정</strong>480시간 과정에서 웹 퍼블리싱과 Spring Boot, PostgreSQL을 익혔습니다. 모먹지의 React 화면을 개발했습니다.</dd>
           </div>
           <div class="row">
             <dt>중앙정보기술인재개발원<span class="year">2021.05.17 – 2021.11.02</span></dt>
-            <dd><strong>디지털 데이터 융합 Java 응용 SW 개발자 전문과정</strong>900시간 동안 Java와 Spring을 학습하고 두 팀 프로젝트에서 회원가입과 로그인, 세션 처리를 구현했습니다.</dd>
+            <dd><strong>디지털 데이터 융합 Java 응용 SW 개발자 전문과정</strong>900시간 과정에서 Java와 Spring을 익혔습니다. 쇼핑몰과 일기 서비스의 회원 기능을 구현했습니다.</dd>
           </div>
           <div class="row">
             <dt>동원대학교<span class="year">2014.03 – 2019.02</span></dt>
