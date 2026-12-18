@@ -291,6 +291,11 @@
     .mini-plot div:last-of-type i,.bars > div:last-of-type i { background:#78d7af; }
     .mini-plot b,.bars b { font-weight:500; text-align:right; }
     .disclosure { margin-top:22px; font-size:15px; }
+    .secondary-work { margin-top:clamp(36px,4vw,60px); }
+    .secondary-work article { display:flex; flex-direction:column; border-top:1px solid var(--line); padding-top:26px; }
+    .secondary-work h3 { font-size:26px; margin:8px 0 12px; }
+    .secondary-work p { font-size:16px; text-wrap:pretty; }
+    .secondary-work .links { margin-top:auto; padding-top:12px; gap:0 20px; }
     #recommendation { scroll-margin-top:24px; }
     .work-dialog {
       width: min(1080px,94vw); max-width: none; padding:0; max-height: min(90dvh,1050px);
@@ -481,6 +486,28 @@
           </a>
         </div>
         <p class="disclosure">포털 화면과 연구 결과는 가상 데이터로 재현했습니다. 업무 코드는 비공개로 관리합니다.</p>
+        <div class="showcase secondary-work" id="other-projects">
+          <article>
+            <span class="year">팀 프로젝트 · 2021.09 – 2021.10</span>
+            <h3>Spring B</h3>
+            <p>가구 쇼핑몰의 회원가입과 로그인 화면을 맡았습니다. 가입 요청은 Ajax로 보냈습니다. 아이디가 중복되면 입력한 주소와 연락처는 그대로 두고 아이디 옆에 안내를 표시했습니다.</p>
+            <div class="links">
+              <a class="text-link" href="https://github.com/joongang5/final-spring-b-team" aria-label="Spring B 팀 저장소">팀 저장소 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+              <a class="text-link" href="https://github.com/joongang5/final-spring-b-team/commit/b52747a6e2b41813d14f56eaa56c0afccd2bbb9b">회원가입 커밋 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+              <a class="text-link" href="https://github.com/joongang5/final-spring-b-team/commit/79fb85a2738aa09d2253768d7ecac3b3ed8c6b05">로그인 커밋 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <span class="year">팀 프로젝트 · 2021.07 – 2021.08</span>
+            <h3>Share Diary</h3>
+            <p>JSP로 메인 화면과 공통 메뉴를 만들었습니다. 최근 공개 일기는 최대 5건, 게시글은 최대 10건까지 보여 줍니다. 로그인하면 회원가입 대신 교환 일기와 내 정보 메뉴가 보입니다.</p>
+            <div class="links">
+              <a class="text-link" href="https://github.com/KimSaetByeol/Share-Diary" aria-label="Share Diary 팀 저장소">팀 저장소 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+              <a class="text-link" href="https://github.com/KimSaetByeol/Share-Diary/blob/master/shareDiary/src/main/webapp/index.jsp#L41-L89">메인 화면 코드 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+              <a class="text-link" href="https://github.com/KimSaetByeol/Share-Diary/blob/master/shareDiary/src/main/webapp/menu.jsp#L18-L36">공통 메뉴 코드 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
     <section class="panel" id="experience">

@@ -15,18 +15,20 @@ React와 Spring Boot로 공공기관 포털의 유통 화면과 조회 API를 �
 
 업무 코드는 비공개로 관리합니다. 위 링크에서는 가상 데이터로 재현한 화면과 결과를 볼 수 있습니다.
 
-## 모먹지 · 공개 코드
+## 팀 프로젝트
 
-[설정 창을 끌었다 놓을 때 발생하던 클릭 처리](https://github.com/kanell0304/thein_teamProj/commit/a684b98f4194b7e81a443994c4945c5de4650b32) · [React 화면과 투표 과정](https://paengnyeon.github.io/Paengnyeon/#momeogji)
+- **[모먹지](https://github.com/kanell0304/thein_teamProj)** · [모임 장소 선택과 식당 투표](https://paengnyeon.github.io/Paengnyeon/#momeogji) · [설정 창을 끌었다 놓을 때 발생하던 클릭 처리](https://github.com/kanell0304/thein_teamProj/commit/a684b98f4194b7e81a443994c4945c5de4650b32)
+- **[Spring B](https://github.com/joongang5/final-spring-b-team)** · [아이디 중복 시 입력값 유지](https://github.com/joongang5/final-spring-b-team/commit/b52747a6e2b41813d14f56eaa56c0afccd2bbb9b) · [로그인 화면](https://github.com/joongang5/final-spring-b-team/commit/79fb85a2738aa09d2253768d7ecac3b3ed8c6b05)
+- **[Share Diary](https://github.com/KimSaetByeol/Share-Diary)** · [메인 화면의 공개 일기와 게시글 목록](https://github.com/KimSaetByeol/Share-Diary/blob/master/shareDiary/src/main/webapp/index.jsp#L41-L89) · [로그인 상태에 따라 달라지는 메뉴](https://github.com/KimSaetByeol/Share-Diary/blob/master/shareDiary/src/main/webapp/menu.jsp#L18-L36)
 
 ## AI로 코드를 검토한 사례
 
 일부 지역의 합계가 비어 있어 처음에는 음수를 빼고 계산하려 했습니다. Codex도 같은 방법을 제안했습니다. 원본과 대조하니 음수는 실제 차감분이었습니다. [SQL과 화면 코드를 수정한 과정](https://paengnyeon.github.io/Paengnyeon/#ai-work)
 
 <details>
-<summary>팀 프로젝트와 교육 자료</summary>
+<summary>모먹지 화면과 교육 이력</summary>
 
-[모먹지 팀 저장소](https://github.com/kanell0304/thein_teamProj) · [기획 및 개발 문서](https://app.notion.com/p/39cdb803401e80439ff5ebceceaffdc9) · [교육 및 학력](https://paengnyeon.github.io/Paengnyeon/#education)
+[모먹지 기획 및 개발 문서](https://app.notion.com/p/39cdb803401e80439ff5ebceceaffdc9) · [교육 및 학력](https://paengnyeon.github.io/Paengnyeon/#education)
 
 <img src="docs/momeogji/momeogji_ui_flow.png" alt="모먹지에서 모임 조건을 설정하고 식당을 고르는 과정" width="100%">
 
