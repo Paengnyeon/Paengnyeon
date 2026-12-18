@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>박진원 | 풀스택 웹 개발자 포트폴리오</title>
-  <meta name="description" content="웹 개발자 박진원의 포트폴리오입니다. 공공기관 포털의 집계 오류를 고친 과정과 React, Spring Boot, PostgreSQL로 검증한 개인 프로젝트를 소개합니다.">
+  <meta name="description" content="공공기관 포털에서 유통 화면과 조회 API를 개발한 박진원의 포트폴리오입니다. React와 Spring Boot로 집계 오류를 고치고, 화면과 CSV의 수량을 대조한 과정을 소개합니다.">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="theme-color" content="#0f0f0f">
   <meta property="og:title" content="박진원 | 풀스택 웹 개발자">
-  <meta property="og:description" content="웹 개발자 박진원의 포트폴리오입니다. 유통 화면의 합계 오류를 추적한 과정과 모먹지에서 직접 구현한 코드를 볼 수 있습니다.">
+  <meta property="og:description" content="웹 개발자 박진원의 포트폴리오입니다. 유통 화면과 대시보드의 비율을 맞춘 과정, 지역별 수량 조회와 모먹지에서 구현한 기능을 소개합니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://paengnyeon.github.io/Paengnyeon/">
   <meta property="og:image" content="https://paengnyeon.github.io/Paengnyeon/assets/logo.png">
@@ -167,7 +167,7 @@
     .timings th:first-child { text-align: left; padding-left: 0; }
     .timings tbody th { font-weight: 500; }
     .timings td { white-space: nowrap; }
-    #sql { scroll-margin-top: 24px; }
+    #verification, #regional-query, #csv-check { scroll-margin-top: 24px; }
     .secondary-work { margin-top: clamp(40px, 4vw, 70px); display: grid; gap: 4vw; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .secondary-work article { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 30px; }
     .secondary-work h3 { font-size: 26px; margin: 8px 0 12px; }
@@ -301,8 +301,8 @@
       <div class="wrap">
         <p class="eyebrow">FULL-STACK DEVELOPER</p>
         <h1 data-moment="liquid-type"><span class="line">웹 개발자 </span><em>박진원</em>입니다.</h1>
-        <p class="intro">공공기관 포털에서 유통 현황을 조회하는 화면을 개발합니다.<br>
-          React로 표와 지도를 구현하고 Spring Boot로 조회 API를 만듭니다.</p>
+        <p class="intro">공공기관 포털에서 유통 화면과 조회 API를 개발합니다.<br>
+          Spring Boot로 수량을 집계하고 React로 표와 지도를 만듭니다.</p>
         <div class="links">
           <a class="btn" href="#ai-work">합계 오류를 찾은 과정 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="btn secondary" href="#momeogji">공개 코드 보기 <svg class="icon" aria-hidden="true"><use href="#right"/></svg></a>
@@ -314,22 +314,22 @@
 
     <section class="panel work light" id="distribution-analytics">
       <div class="wrap">
-        <h2><span class="label">Selected work</span>유통 화면과 대시보드</h2>
+        <h2><span class="label">Selected work</span>유통 화면 개발 사례</h2>
         <article class="feature">
           <div>
-            <span class="year">개인 프로젝트 · 가상 데이터</span>
-            <h3>지도와 표에 서로 다른 지역이 뜨는 문제</h3>
-            <p>포털을 개발할 때는 표와 지도에 같은 집계 기준을 적용했습니다. 개인 프로젝트에서는 지역을 자동으로 전환할 때 지도만 늦게 뜨는 상황을 재현했습니다. 표가 먼저 바뀌면서 이전 지역의 지도 옆에 다음 지역의 수치가 표시됐습니다.</p>
-            <p>React에서 현재 화면에 표시할 자료와 다음 지역의 자료를 나눠 관리했습니다. 두 지도와 표가 같은 요청 번호의 자료를 모두 받으면 한꺼번에 바꿉니다. 한 지역을 최소 8초간 보여 주고, 다음 자료가 늦으면 현재 화면을 그대로 둡니다.</p>
-            <ul class="stack" aria-label="개발 기술"><li>React</li><li>TypeScript</li><li>ECharts</li><li>Java 17</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+            <span class="year">유통 화면과 대시보드 · 가상 데이터</span>
+            <h3>세 경로의 비율을 더했더니 99.9%</h3>
+            <p>한 곳에서 세 곳으로 같은 양을 보냈을 때 각 경로의 비율은 3분의 1입니다. 소수 첫째 자리까지 반올림하면 33.3%씩, 합계는 99.9%로 보입니다.</p>
+            <p>출발지별 합계가 반올림 전에 100%이고 경로가 중복되지 않을 때만 표시값을 조정했습니다. 오차가 같으면 도착지 이름순으로 경로를 골랐습니다. 서버가 응답을 보내는 순서가 달라도 두 화면에서 같은 경로가 33.4%로 보입니다.</p>
+            <ul class="stack" aria-label="개발 기술"><li>React</li><li>TypeScript</li><li>ECharts</li><li>Java 17</li><li>Spring Boot</li></ul>
             <details class="proof">
-              <summary>지도를 불러오지 못할 때의 동작</summary>
+              <summary>두 화면의 비율을 비교한 방법</summary>
               <ul>
-                <li><strong>첫 요청 실패</strong><br>현재 지도와 표를 그대로 두고 5초 뒤에 다시 요청합니다.</li>
-                <li><strong>두 번 연속 실패</strong><br>이 지역은 건너뛰고 다음 지역으로 넘어갑니다. 빠진 지역은 다음 차례에 다시 불러옵니다.</li>
+                <li><strong>응답 순서를 뒤집은 테스트</strong><br>서버가 보내는 순서가 바뀌어도 같은 경로가 33.4%로 보이는지 확인했습니다.</li>
+                <li><strong>Chrome에서 경로 10개 대조</strong><br>같은 주차의 포털과 대시보드를 열고 출발지와 도착지를 짝지어 비교했습니다. 10개 경로의 비율이 모두 일치했습니다.</li>
               </ul>
             </details>
-            <p class="notice">동시 저장 테스트와 SQL 실행 시간 측정에도 가상 데이터를 썼습니다. 소스 코드는 비공개입니다.</p>
+            <p class="notice">두 프로젝트에는 실무에서 제가 맡았던 코드를 옮겼습니다. DB 대신 가상 데이터를 사용하며 두 저장소는 비공개입니다.</p>
           </div>
           <div class="preview">
             <div class="choices" aria-label="가상 데이터 시연 화면" role="group">
@@ -345,26 +345,36 @@
         </article>
         <div class="cases" id="verification">
           <div>
-            <span class="year">Spring Boot · 동시 저장</span>
-            <h3>두 창에서 같은 설정을 저장할 때</h3>
-            <p>두 창에서 같은 설정을 열면 나중에 저장한 내용이 앞선 수정을 덮어쓸 수 있습니다. 설정에 버전 번호를 붙이고 Java의 synchronized로 버전 확인과 저장을 묶어 한 번에 한 요청만 처리했습니다.</p>
-            <p>두 스레드가 같은 버전으로 동시에 저장을 시도하도록 테스트했습니다. 한 건만 저장됐고 다른 한 건은 버전 충돌(409)로 거절됐습니다. 버전 번호는 한 번만 올라갔습니다.</p>
-            <p class="notice">서버 한 대의 메모리에 설정을 저장하는 조건에서 확인했습니다. 충돌이 나면 최신 설정을 다시 불러옵니다. 두 창에서 수정한 내용은 자동으로 합치지 않습니다.</p>
+            <span class="year">유통 화면과 대시보드 · React</span>
+            <h3>지도와 표를 한꺼번에 바꾼 이유</h3>
+            <p>대시보드에서 다음 지역의 지도가 늦게 뜨면 이전 지역의 지도 옆에 새 지역의 수치가 보였습니다.</p>
+            <p>현재 보여 줄 자료와 다음에 쓸 자료를 나눠 관리했습니다. 지도 두 개와 표가 같은 요청 번호로 준비되면 한꺼번에 바꿉니다. 한 지역을 보여 주는 8초는 전환이 끝난 뒤부터 셉니다.</p>
+            <details class="proof">
+              <summary>지도 요청 실패와 설정 저장 충돌 테스트</summary>
+              <ul>
+                <li><strong>지도를 불러오지 못할 때</strong><br>현재 화면을 유지하고 5초 뒤 다시 요청합니다. 두 번 연속 실패하면 해당 지역을 한 차례 건너뜁니다.</li>
+                <li><strong>두 창에서 같은 설정을 저장할 때</strong><br>Java의 synchronized로 버전 확인과 저장을 묶었습니다. 같은 버전으로 동시에 저장을 시도한 두 건 중 한 건만 반영됐습니다. 다른 한 건은 버전 충돌(409)로 거절됐습니다.</li>
+                <li>설정은 서버 한 대의 메모리에 저장합니다. 두 창의 변경 내용을 자동으로 합치지는 않습니다.</li>
+              </ul>
+            </details>
+            <p class="notice">GitHub Actions에서 테스트 50건 통과<br>프론트엔드 19건, 서버 23건, Chrome 8건</p>
           </div>
-          <div id="sql">
-            <span class="year">PostgreSQL · 실행 계획 비교</span>
-            <h3>처음엔 빨랐던 쿼리를 적용하지 않은 이유</h3>
-            <p>조회 기간에 맞는 행만 추려서 조인하니 인덱스 탐색이 1,002회에서 1회로 줄었습니다. 날짜 형식을 바꾸고 통계를 갱신한 뒤에는 기존 쿼리도 인덱스를 한 번만 탐색했습니다. 새 쿼리는 중간 결과를 만드는 시간이 더 들어 기존 쿼리를 유지했습니다.</p>
+          <div id="regional-query">
+            <span class="year">지역별 수량 조회 · Spring Boot와 React</span>
+            <h3>합계가 0일 때와 수량이 빠졌을 때</h3>
+            <p>A 지역의 수량은 7, −7, 0으로 합계가 0입니다. B 지역은 수량이 빠진 항목이 있어 전체 합계를 알 수 없습니다. 이때는 전체 수량을 비우고 확인된 수량만 따로 더했습니다.</p>
             <table class="timings">
-              <caption>가상 데이터로 측정한 실행 시간 (ms)</caption>
-              <thead><tr><th scope="col">실험 조건</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+              <caption>가상 데이터 8건으로 확인한 집계 결과</caption>
+              <thead><tr><th scope="col">지역</th><th scope="col">전체 수량</th><th scope="col">확인된 수량</th></tr></thead>
               <tbody>
-                <tr><th scope="row">기간을 먼저 제한한 뒤 조인</th><td>265.076</td><td>9.275</td></tr>
-                <tr><th scope="row">날짜 형식 변경 후 재시험</th><td>10.563</td><td>14.960</td></tr>
-                <tr><th scope="row">수량 합산 후 조인</th><td>62.365</td><td>51.863</td></tr>
+                <tr><th scope="row">A 지역</th><td>0</td><td>0</td></tr>
+                <tr><th scope="row">B 지역</th><td>—</td><td>1</td></tr>
+                <tr><th scope="row">C 지역</th><td>19</td><td>19</td></tr>
+                <tr><th scope="row">합계</th><td>—</td><td>20</td></tr>
               </tbody>
             </table>
-            <p class="notice">PostgreSQL 16.15에서 쿼리마다 7회씩 실행했습니다. 첫 회를 제외한 6회의 중앙값을 비교했습니다. EXCEPT ALL로 양쪽 결과를 대조했을 때 값이나 중복 횟수가 다른 행은 세 실험 모두 0건이었습니다.</p>
+            <p class="notice">B 지역에서는 부분 수량 3에 차감분 −2를 더해 1이 나왔습니다. 서버에서 3건, 3건, 2건으로 나눠 받은 자료를 합치자 표와 CSV 모두 확인된 수량이 20으로 일치했습니다.</p>
+            <p class="notice">로컬에서 테스트 31건 통과<br>프론트엔드 12건, 서버 18건, API 연동 1건</p>
           </div>
         </div>
       </div>
@@ -425,26 +435,26 @@
     </section>
     <section class="panel light" id="ai-work">
       <div class="wrap columns">
-        <h2><span class="label">AI in practice</span>AI를 쓰면서 직접 확인한 것들</h2>
+        <h2><span class="label">AI in practice</span>AI 활용과 검증</h2>
         <div class="history">
           <article class="job">
             <p class="year">실무 · 집계 오류</p>
             <h3>일부 지역에서만 합계가 비어 있던 이유</h3>
             <p>유통 현황을 조회했더니 일부 지역의 합계가 ‘–’로 표시됐습니다. 원본에는 값이 있었습니다. 코드를 살펴보니 음수가 한 건이라도 있으면 해당 지역의 합계 전체를 숨기고 있었습니다.</p>
-            <p>처음에는 음수만 빼면 될 줄 알았습니다. Codex도 같은 방법을 제안했습니다. 그런데 음수를 포함해 다시 계산해 보니 원본의 합계와 맞았습니다. 음수는 실제 차감분이라 빼면 오히려 합계가 커졌습니다.</p>
+            <p>처음에는 음수를 제외하면 될 줄 알았습니다. Codex도 같은 방법을 제안했습니다. 수정하기 전에 음수를 포함해 다시 계산해 보니 원본의 합계와 맞았습니다. 음수는 실제 차감분이었습니다.</p>
             <p>SQL과 React에서 음수는 그대로 더하고 값이 없는 경우만 따로 처리했습니다. 같은 조건으로 다시 조회한 뒤 원본과 API 응답, 화면에 나온 합계가 모두 일치하는지 확인했습니다.</p>
           </article>
           <article class="job">
             <p class="year">실무 · AI 코딩 도구</p>
             <h3>조회 조건을 바꾸기 전에 확인하는 것</h3>
-            <p>조회 조건 하나를 바꿔도 같은 API를 쓰는 다른 화면에 영향을 줄 수 있습니다. 관련 코드를 찾는 데 시간이 걸려 지금은 Codex로 React 화면에서 API를 거쳐 MyBatis 쿼리까지 이어지는 코드를 찾습니다. 직접 코드를 읽어 보고 수정할 부분과 다시 테스트할 화면을 정합니다.</p>
+            <p>여러 화면에서 같은 API를 쓰다 보니 조회 조건을 바꿀 때마다 관련 코드를 찾는 데 시간이 걸렸습니다. 지금은 Codex로 React 화면과 연결된 API와 MyBatis 쿼리를 찾습니다. 코드를 직접 읽고 수정할 부분과 다시 테스트할 화면을 정합니다.</p>
             <p>팀에서 받은 하네스의 자동 점검 기능은 업무 프로젝트에서만 실행하도록 설정했습니다. 다른 프로젝트에서도 작동하는지 오프라인에서 11가지 경우를 확인했습니다. 실제 대화를 전송하는 과정은 시험하지 않았습니다.</p>
           </article>
-          <article class="job">
-            <p class="year">개인 프로젝트 · CSV 다운로드 테스트</p>
-            <h3>조회 버튼을 누르기 전에 CSV를 받으면</h3>
-            <p>목록 2쪽에서 검색 조건만 바꾼 뒤 바로 파일을 내려받았습니다. 아직 새 조건으로 조회하지 않았으니 파일도 화면에 보이는 목록과 같은 조건을 따라야 합니다.</p>
-            <p>React에서 입력 중인 조건과 마지막으로 조회한 조건을 분리했습니다. 테스트 순서와 예상 결과는 제가 정하고, 초안 작성에는 Codex를 썼습니다. Chrome에서 내려받은 CSV를 열어 가상 데이터 104행의 주차와 분류를 모두 검사하도록 했습니다.</p>
+          <article class="job" id="csv-check">
+            <p class="year">유통 화면 · CSV 다운로드 테스트</p>
+            <h3>검색 조건만 바꾼 뒤 CSV를 받으면</h3>
+            <p>조회 버튼을 누르기 전에는 표에 이전 결과가 남아 있습니다. 이때 파일에만 새 조건을 적용하면 화면과 내용이 달라집니다. React에서 입력 중인 조건과 마지막 조회에 쓴 조건을 나눠 관리했습니다.</p>
+            <p>목록 2쪽에서 조건만 바꾸고 파일을 받는 상황을 테스트에 넣었습니다. Codex로 초안을 만든 뒤 파일 내용까지 검사하도록 했습니다. Chrome에서 내려받은 CSV 104행의 주차와 분류가 모두 마지막 조회 조건과 일치했습니다.</p>
           </article>
         </div>
       </div>
@@ -480,11 +490,11 @@
         <dl>
           <div class="row">
             <dt>화면 개발</dt>
-            <dd><strong>React · TypeScript · Apache ECharts</strong>개인 프로젝트에서는 조회 조건이 바뀌면 AbortController로 이전 요청을 취소합니다. 늦게 온 응답이 새 결과를 덮어쓰지 않도록 요청 키도 확인합니다.</dd>
+            <dd><strong>React · TypeScript · Apache ECharts</strong>유통 화면에서는 조회 조건이 바뀌면 AbortController로 이전 요청을 취소합니다. 지역별 수량 조회에서는 요청마다 번호를 붙여 늦게 도착한 결과나 오류가 새 화면을 덮지 않도록 했습니다.</dd>
           </div>
           <div class="row">
             <dt>서버와 데이터</dt>
-            <dd><strong>Java · Spring Boot · MyBatis · PostgreSQL</strong>상세 목록의 페이지를 넘겨도 차트의 합계는 같아야 합니다. 전체 조회 결과로 합계를 구하고 상세 목록만 페이지별로 나눴습니다.</dd>
+            <dd><strong>Java · Spring Boot · MyBatis · PostgreSQL</strong>실무에서는 MyBatis와 PostgreSQL로 조회 API를 개발했습니다. 지역별 수량 조회 예제에서는 페이지마다 열 이름을 한 번만 보내고, 각 행에는 열 번호와 값을 짝지어 담았습니다.</dd>
           </div>
           <div class="row">
             <dt>예측 모델</dt>
@@ -492,7 +502,7 @@
           </div>
           <div class="row">
             <dt>자동화 테스트</dt>
-            <dd><strong>GitHub Actions · Chrome</strong>개인 프로젝트에서 프론트엔드 14건, 서버 16건, 브라우저 통합 테스트 6건을 실행합니다. 지도 요청이 끊겼을 때 화면을 유지하는지, 동시에 저장해도 한 건만 반영하는지 확인합니다.</dd>
+            <dd><strong>GitHub Actions · Chrome</strong>유통 프로젝트는 GitHub에 코드를 올릴 때마다 빌드와 테스트를 실행합니다. Chrome에서 지도 요청을 끊어 재시도 동작을 확인하고, 계정별로 허용한 편집 메뉴만 보이는지 검사합니다.</dd>
           </div>
         </dl>
       </div>
