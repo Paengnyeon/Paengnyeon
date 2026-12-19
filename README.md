@@ -1,6 +1,6 @@
 # 박진원 | 풀스택 웹 개발자
 
-React와 Spring Boot로 공공기관 포털의 유통 화면과 조회 API를 개발합니다. 연구과제에서는 Python으로 구매 위험 예측 모델을 비교하고 부품 추천 결과를 검토했습니다.
+조회 화면의 숫자가 원본과 맞는지 끝까지 확인합니다. 공공기관 포털 3곳에서 유통 화면과 조회 API를 맡았습니다. 한 곳은 담당 기능을 구현했고 두 곳은 개발 중입니다.
 
 [포트폴리오](https://paengnyeon.github.io/Paengnyeon/) · [경력](https://paengnyeon.github.io/Paengnyeon/#experience) · [사용 기술](https://paengnyeon.github.io/Paengnyeon/#skills)
 
@@ -10,16 +10,18 @@ React와 Spring Boot로 공공기관 포털의 유통 화면과 조회 API를 �
 | --- | --- |
 | [유통 현황 조회](https://paengnyeon.github.io/Paengnyeon/#distribution-analytics) | 합계가 0인 경우와 수량이 빠진 경우를 구분하고 [화면과 CSV의 조회 조건](https://paengnyeon.github.io/Paengnyeon/#csv-check)을 맞췄습니다. |
 | [대시보드](https://paengnyeon.github.io/Paengnyeon/#verification) | 지도 두 개와 표에 서로 다른 지역이 보이던 문제를 고쳤습니다. 같은 요청의 결과가 모두 도착하면 화면을 바꿉니다. |
-| [구매 위험 예측](https://paengnyeon.github.io/Paengnyeon/#research) | XGBoost와 LightGBM을 비교했습니다. 가격 조건이 없어도 납기와 공급 위험을 조회할 수 있게 구현했습니다. |
+| [구매 위험 예측](https://paengnyeon.github.io/Paengnyeon/#research) | 가상 주문의 가격 상승을 예측한 결과, 가격 변화량만 쓴 기준값의 ROC-AUC가 XGBoost와 LightGBM보다 높았습니다. 가격 조건이 없어도 납기와 공급 위험을 조회할 수 있게 구현했습니다. |
 | [부품 추천 평가](https://paengnyeon.github.io/Paengnyeon/#recommendation) | 중복 추천과 빈칸의 채점 기준을 검토했습니다. 평가할 질문을 바꿨을 때 점수가 달라진 이유를 시험 협의안에 정리했습니다. |
 
 업무 코드는 비공개로 관리합니다. 위 링크에서는 가상 데이터로 재현한 화면과 결과를 볼 수 있습니다.
 
 ## 팀 프로젝트
 
-- **[모먹지](https://github.com/kanell0304/thein_teamProj)** · [모임 장소 선택과 식당 투표](https://paengnyeon.github.io/Paengnyeon/#momeogji) · [설정 창을 끌었다 놓을 때 발생하던 클릭 처리](https://github.com/kanell0304/thein_teamProj/commit/a684b98f4194b7e81a443994c4945c5de4650b32)
-- **[Spring B](https://github.com/joongang5/final-spring-b-team)** · [아이디 중복 시 입력값 유지](https://github.com/joongang5/final-spring-b-team/commit/b52747a6e2b41813d14f56eaa56c0afccd2bbb9b) · [로그인 화면](https://github.com/joongang5/final-spring-b-team/commit/79fb85a2738aa09d2253768d7ecac3b3ed8c6b05)
-- **[Share Diary](https://github.com/KimSaetByeol/Share-Diary)** · [메인 화면의 공개 일기와 게시글 목록](https://github.com/KimSaetByeol/Share-Diary/blob/master/shareDiary/src/main/webapp/index.jsp#L41-L89) · [로그인 상태에 따라 달라지는 메뉴](https://github.com/KimSaetByeol/Share-Diary/blob/master/shareDiary/src/main/webapp/menu.jsp#L18-L36)
+- **[모먹지](https://github.com/kanell0304/thein_teamProj)** · 3인 팀에서 프론트엔드를 맡았습니다. [모임 설정과 식당 투표 화면](https://paengnyeon.github.io/Paengnyeon/#momeogji)
+  - [재접속 시 개인 조건 입력 공지 복원](https://github.com/kanell0304/thein_teamProj/commit/93101f8a4df1c6d608fccada08ad94e6c4912c5c)
+  - [새 모임 설정 취소 시 이전 투표 결과 복원](https://github.com/kanell0304/thein_teamProj/commit/d7b9b4e228576715fc10ef67a0e10549e18f07d6)
+  - [설정 창을 끌었다 놓을 때 발생하던 클릭 처리](https://github.com/kanell0304/thein_teamProj/commit/a684b98f4194b7e81a443994c4945c5de4650b32)
+- **[Spring B](https://github.com/joongang5/final-spring-b-team)** · 가구 쇼핑몰의 회원가입과 로그인 화면을 맡았습니다.
 
 ## AI로 코드를 검토한 사례
 
